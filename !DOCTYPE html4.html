@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate of Attendance</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f4f8;
+        }
+        .certificate-container {
+            width: 800px;
+            height: 600px;
+            background-color: #fff;
+            border: 10px solid #1e3a8a;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            text-align: center;
+            padding: 40px;
+            background-image: linear-gradient(135deg, #dbeafe 0%, #ffffff 100%);
+        }
+        .certificate-header {
+            font-size: 36px;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        .certificate-subheader {
+            font-size: 24px;
+            color: #374151;
+            margin: 10px 0;
+        }
+        .certificate-body {
+            font-size: 18px;
+            color: #4b5563;
+            margin: 20px 0;
+            line-height: 1.5;
+        }
+        .recipient-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #b91c1c;
+            margin: 20px 0;
+            text-decoration: underline;
+        }
+        .serial-number {
+            position: absolute;
+            bottom: 20px;
+            left: 40px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+        .lecture-date {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+        .coordinator {
+            position: absolute;
+            bottom: 20px;
+            right: 40px;
+            font-size: 16px;
+            color: #4b5563;
+            text-align: right;
+        }
+        .print-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #1e3a8a;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        .print-button:hover {
+            background-color: #1e40af;
+        }
+        .input-container {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .input-container input {
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #1e3a8a;
+            border-radius: 5px;
+            width: 300px;
+        }
+        .input-container input[type="date"] {
+            width: 200px;
+        }
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+        }
+        @media print {
+            body {
+                background: none;
+            }
+            .certificate-container {
+                box-shadow: none;
+                border: none;
+            }
+            .print-button, .input-container {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="certificate-container">
+        <button class="print-button" onclick="printCertificate()">Print Certificate</button>
+        <div class="input-container">
+            <input type="text" id="recipientName" placeholder="Enter Doctor's Name" oninput="updateName()">
+            <input type="date" id="lectureDateInput" oninput="updateDate()">
+        </div>
+        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiMxZTNhOGEiIHN0cm9rZS13aWR0aD0iNSIvPgogIDx0ZXh0IHg9IjUwIiB5PSI2NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjM1IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzFlM2E4YSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SEs8L3RleHQ+CiAgPHBhdGggZD0iTTUwIDUwIGMxMCAwLDEwIC0xMCwxMCAtMTBTIDYwIDUwLCA1MCA1MCBaIE01MCA1MCBjLTEwIDAsLTEwIDEwLC0xMCAxMFMgNDAgNTAsIDUwIDUwIFoiIGZpbGw9IiMxZTNhOGEiIG9wYWNpdHk9IjAuMyIvPgo8L3N2Zz4=" class="logo" alt="Radiology Academy Logo">
+        <div class="certificate-header">Certificate of Attendance</div>
+        <div class="certificate-subheader">Dr. Hisham AlKhatib Radiology Academy</div>
+        <div class="certificate-body">
+            This is to certify that
+            <div class="recipient-name" id="recipientNameDisplay">Doctor's Name</div>
+            has successfully attended the lecture series on
+            <strong>Case Discussion</strong>
+            presented by
+            <strong>Dr. Hisham AlKhatib, Consultant Radiologist</strong>
+        </div>
+        <div class="lecture-date">Date of Lecture: <span id="lectureDate"></span></div>
+        <div class="serial-number">Certificate Serial No: <span id="serialNumber"></span></div>
+        <div class="coordinator">
+            Coordinator: <br>
+            <strong>Dr. Ahmed AlNeis, Consultant Radiologist</strong>
+        </div>
+    </div>
+
+    <script>
+        function generateSerialNumber(name) {
+            const date = new Date();
+            const year = date.getFullYear();
+            const random = Math.floor(100000 + Math.random() * 900000);
+            const nameHash = name ? Array.from(name).reduce((acc, char) => acc + char.charCodeAt(0), 0) : 0;
+            return `RAD-${year}-${random}-${nameHash}`;
+        }
+
+        function formatDate(date) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return date.toLocaleDateString('en-US', options);
+        }
+
+        function updateName() {
+            const nameInput = document.getElementById('recipientName').value;
+            document.getElementById('recipientNameDisplay').innerText = nameInput || "Doctor's Name";
+            document.getElementById('serialNumber').innerText = generateSerialNumber(nameInput);
+        }
+
+        function updateDate() {
+            const dateInput = document.getElementById('lectureDateInput').value;
+            const date = dateInput ? new Date(dateInput) : new Date();
+            document.getElementById('lectureDate').innerText = formatDate(date);
+        }
+
+        function printCertificate() {
+            window.print();
+        }
+
+        window.onload = function() {
+            const currentDate = new Date();
+            document.getElementById('lectureDate').innerText = formatDate(currentDate);
+            document.getElementById('serialNumber').innerText = generateSerialNumber('');
+            document.getElementById('lectureDateInput').value = currentDate.toISOString().split('T')[0];
+        };
+    </script>
+</body>
+</html>
